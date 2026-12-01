@@ -27,8 +27,8 @@ extension_tools = [
   'ocds-extensions-translations',
 ]
 internal_tools = [
+  'aviary',
   'collect-generic',
-  'data-support',
   'deploy',
   'field-level-mapping-template',
   'jscc',

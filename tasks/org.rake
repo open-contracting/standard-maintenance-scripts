@@ -177,7 +177,7 @@ namespace :org do
       'Transfers' => [],
       # By responsibility.
       'Data Support' => [
-        'data-support',
+        'aviary',
         'data-support-private',
         'field-level-mapping-template',
         'notebooks-ocds',
