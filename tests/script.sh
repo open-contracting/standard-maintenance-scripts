@@ -1,21 +1,8 @@
 #!/bin/bash
 
-: "${CI:=}"
 : "${GITHUB_REPOSITORY:=$PWD}"
 
-if [ -n "$CI" ]; then
-    set -xeu
-else
-    set -eu
-fi
-
-if [ -n "$CI" ]; then
-    # Ignore version control, untracked files and executable scripts.
-    find . -type f \! -perm 644 \! -path '*/.git/*' \! -path '*/.ruff_cache/*' \! -path '*/.tox/*' \
-        \! -path '*/__pycache__/*' \! -path '*/cache/*' \! -path '*/node_modules/*' \! -path '*/venv/*' \
-        \! -path '*/script/*' \! -name '*.sh' \! -name '*-cli' \! -name 'manage.py' \! -name 'run.py' \
-        -o -type d \! -perm 755 \! -path '*/deploy/cache/*' | grep . && exit 1
-fi
+set -eu
 
 IGNORE=(
     RUF100 # Specific repositories can have stricter rules in pyproject.toml, with more noqa in files.
@@ -279,7 +266,3 @@ ruff check . --select ALL \
     --config "lint.allowed-confusables = ['’']" \
     --config 'line-length = 119' \
     --exclude 'demo_docs,t'
-
-if [ -n "$CI" ]; then
-    pytest -rs /tmp/test_csv.py /tmp/test_json.py /tmp/test_readme.py # test_requirements.py is opt-in
-fi

@@ -32,7 +32,7 @@ The [test files](tests/) can perform:
 * Various checks against OCDS schema, codelists, readmes, etc.
 * Checks for unused requirements or undeclared dependencies in Python (opt-in).
 
-To run the tests locally, run the [install.sh](tests/install.sh) file and then run the desired parts of the [script.sh](tests/script.sh) file.
+To run the ruff linter locally, install `ruff` and run the [script.sh](tests/script.sh) file. To run a test file locally, install the packages in the [lint workflow](https://github.com/open-contracting/.github/blob/main/.github/workflows/lint.yml) and run, for example, `pytest path/to/tests/test_json.py`.
 
 Control the tests' behavior with these environment variables:
 
