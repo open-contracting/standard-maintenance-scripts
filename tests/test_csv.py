@@ -8,7 +8,6 @@ from pathlib import Path
 
 import pytest
 import requests
-from jscc.schema import is_codelist
 from jscc.testing.filesystem import walk_csv_data
 from jsonschema import FormatChecker
 from jsonschema.validators import Draft4Validator as Validator
@@ -35,7 +34,7 @@ def test_valid():
 
     excluded = (".git", ".ve", ".venv", "_static", "build", "fixtures", "node_modules")
     for path, _, text, fieldnames, rows in walk_csv_data(excluded=excluded):
-        codelist = is_codelist(fieldnames)
+        codelist = "Code" in fieldnames
         width = len(fieldnames)
         columns = []
 
@@ -142,7 +141,7 @@ def test_codelist():
 
     for path, name, _, fieldnames, rows in walk_csv_data():
         codes_seen = set()
-        if is_codelist(fieldnames):
+        if "Code" in fieldnames:
             data = []
             for row_index, row in enumerate(rows, 2):
                 code = row["Code"]
