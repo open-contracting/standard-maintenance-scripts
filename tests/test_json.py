@@ -367,6 +367,7 @@ def test_indent():
     )
 
 
+@pytest.mark.skipif(bool(os.getenv("OCDS_NO_JSON", "")), reason="skipped JSON validation")
 def test_json_valid():
     warn_and_assert(
         get_invalid_json_files(excluded=excluded),
