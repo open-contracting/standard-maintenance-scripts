@@ -372,7 +372,7 @@ Report issues for this extension in the [ocds-extensions repository](https://git
     end
   end
 
-  desc "Lists repositories whose required status checks don't match GitHub Actions workflows"
+  desc "Lists repositories whose required status checks don't match GitHub Actions workflows, or whose default branch allows deletion or force pushes"
   task :status_checks do
     # The job id that each reusable workflow is called from, so that each reports a distinct context.
     job_ids = {
@@ -421,7 +421,19 @@ Report issues for this extension in the [ocds-extensions repository](https://git
         end
       end
 
-      actual = client.get("/repos/#{repo.full_name}/rules/branches/#{repo.default_branch}").select { |rule|
+      begin
+        rules = client.get("/repos/#{repo.full_name}/rules/branches/#{repo.default_branch}")
+      rescue Octokit::Forbidden
+        # GitHub Free has no rulesets for private repositories.
+        puts "#{repo.html_url}/settings/rules #{'skipped (rulesets unavailable)'.yellow}"
+        next
+      end
+
+      %w(deletion non_fast_forward).each do |type|
+        messages << "missing #{type} rule" if rules.none? { |rule| rule.type == type }
+      end
+
+      actual = rules.select { |rule|
         rule.type == 'required_status_checks'
       }.flat_map { |rule|
         rule.parameters.required_status_checks.map(&:context)

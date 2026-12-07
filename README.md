@@ -120,9 +120,9 @@ Lists open and dismissed CodeQL code scanning alerts:
 
     bundle exec rake repos:code_scanning ORGS=open-contracting
 
-Lists repositories whose required status checks don't match GitHub Actions workflows:
+Lists repositories whose required status checks don't match GitHub Actions workflows, or whose default branch allows deletion or force pushes:
 
-    bundle exec rake repos:status_checks
+    bundle exec rake repos:status_checks ORGS=open-contracting,open-contracting-extensions,open-contracting-partnership
 
 Lists repositories with unexpected, old branches:
 
