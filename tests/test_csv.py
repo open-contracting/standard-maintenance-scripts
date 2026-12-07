@@ -88,7 +88,6 @@ def test_valid():
     assert errors == 0, "One or more codelist CSV files are invalid. See warnings below."
 
 
-@pytest.mark.skipif(bool(os.getenv("OCDS_NO_CSV", "")), reason="skipped CSV validation")
 def test_codelist():
     """
     Ensures all codelists files are valid against codelist-schema.json.

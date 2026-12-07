@@ -37,8 +37,8 @@ To run the ruff linter locally, install `ruff` and run the [script.sh](tests/scr
 Control the tests' behavior with these environment variables:
 
 * `OCDS_NOINDENT=1`: Skip the JSON indentation test.
+* `OCDS_NO_CSV=1`: Skip the CSV validity test.
 * `OCDS_NO_JSON=1`: Skip the JSON validity test.
-* `OCDS_NO_CSV=1`: Skip the CSV tests.
 * `OCDS_TEST_VERSION`: The `X.Y.Z` version of OCDS to test against (e.g. a profile requiring a specific version).
 * `OCDS_EXTENSION_PATHS`: A comma-separated list of unexpected paths to OCDS extensions.
 * `OCDS_SCHEMA_EXCEPTIONS`: A comma-separated list of JSON Schema basenames that skip [JSCC](https://jscc.readthedocs.io/en/latest/) checks.
